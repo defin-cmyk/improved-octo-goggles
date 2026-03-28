@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дом с дымоходом</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0f0ff;
+        }
+
+        .house-container {
+            position: relative;
+            width: 300px;
+        }
+
+        /* КРЫША */
+        .roof {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 120px solid #a52a2a;
+            position: relative;
+            left: -10px; /* Центрируем относительно основания */
+            z-index: 2; /* Крыша должна быть ПЕРЕД дымоходом */
+        }
+
+        /* ДЫМОХОД - теперь он "растет" из-за крыши */
+        .chimney {
+            width: 35px;
+            height: 80px;
+            background-color: #555;
+            position: absolute;
+            top: 20px;    /* Опускаем ниже, чтобы он пересекался с крышей */
+            right: 60px;
+            z-index: 1;   /* Ставим ЗА крышу */
+            border-top: 5px solid #333; /* Ободок трубы */
+        }
+
+        /* ОСНОВАНИЕ */
+        .base {
+            width: 300px;
+            height: 180px;
+            background-color: #d2b48c;
+            border: 3px solid #8b4513;
+            position: relative;
+            z-index: 3; /* Стены чуть впереди для порядка */
+        }
+
+        /* ОКНО */
+        .window {
+            width: 70px;
+            height: 70px;
+            background-color: #87ceeb;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* ДВЕРЬ */
+        .door {
+            width: 60px;
+            height: 100px;
+            background-color: #8b4513;
+            position: absolute;
+            bottom: 0;
+            right: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="house-container">
+        <!-- Труба ПЕРЕД крышей в коде, но z-index отправит её назад -->
+        <div class="chimney"></div>
+        
+        <div class="roof"></div>
+        
+        <div class="base">
+            <div class="window"></div>
+            <div class="door"></div>
+        </div>
+    </div>
+
+</body>
+</html>
